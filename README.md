@@ -36,6 +36,24 @@ A Discord bot built with [discord.js v14](https://discordjs.guide/) and slash co
    npm run dev      # auto-restart on file changes
    ```
 
+## Docker
+
+Build and run locally with Compose (uses `.env` and persists opt-in data to
+`./data`):
+
+```sh
+docker compose up -d --build
+```
+
+On every GitHub release, the `Build and push image to GHCR` workflow pushes a
+production image to `ghcr.io/janchu/ojk-discord-bot`, tagged with the release
+tag (`v2.0.0`), version (`2.0.0`, `2.0`, `2`) and `latest`. The workflow can
+also be triggered manually from the Actions tab (pushes `latest` only).
+
+To run the published image instead of building locally, replace `build: .`
+with `image: ghcr.io/janchu/ojk-discord-bot:latest` in `docker-compose.yml`
+and run `docker compose pull && docker compose up -d`.
+
 ## Project structure
 
 ```

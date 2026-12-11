@@ -5,6 +5,9 @@ on:
     # `created` fires for releases published directly; drafts only fire
     # `published` when released, so listen to both.
     types: [created, published]
+  # Manual runs from the Actions tab. A branch ref matches no tag/semver
+  # rule, so these push only the `latest` tag.
+  workflow_dispatch:
 
 permissions:
   contents: read
