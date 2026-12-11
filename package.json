@@ -16,5 +16,10 @@
   "dependencies": {
     "discord.js": "^14.16.3",
     "dotenv": "^16.4.5"
+  },
+  "pnpm": {
+    "overrides": {
+      "ws": "8.23.2"
+    }
   }
 }
