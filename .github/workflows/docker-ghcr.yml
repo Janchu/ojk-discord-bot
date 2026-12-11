@@ -9,6 +9,12 @@ on:
   # rule, so these push only the `latest` tag.
   workflow_dispatch:
 
+# A directly published release fires both `created` and `published` for the
+# same ref; cancel the duplicate so only one build/push runs per ref.
+concurrency:
+  group: ghcr-push-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   packages: write
